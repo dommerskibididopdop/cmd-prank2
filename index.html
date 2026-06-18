@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator: C:\Windows\System32\cmd.exe</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #1e1e1e;
+            margin: 0;
+            padding: 10px;
+            font-family: monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .cmd-window {
+            width: 100%;
+            max-width: 750px;
+            background-color: #000000;
+            border: 1px solid #4d4d4d;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .title-bar {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 6px 12px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .title-text {
+            font-weight: bold;
+        }
+        .window-controls {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            font-family: sans-serif;
+        }
+        .console-body {
+            padding: 15px;
+            color: #ffffff;
+            font-size: 13px;
+            line-height: 1.4;
+            height: 550px;
+            overflow-y: auto;
+        }
+        .system-header {
+            color: #aaaaaa;
+            margin-bottom: 15px;
+        }
+        .progress-line {
+            color: #00ff00;
+            margin-bottom: 5px;
+        }
+        #log {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .input-zone {
+            display: none;
+            margin-top: 15px;
+            color: #ff3333;
+        }
+        .cmd-prompt {
+            color: #ffffff;
+            display: inline-block;
+        }
+        #pass {
+            background: transparent;
+            border: none;
+            color: #ff3333;
+            font-family: monospace;
+            font-size: 14px;
+            width: 100px;
+            outline: none;
+            caret-color: #ffffff;
+        }
+        #err {
+            color: #ff3333;
+            margin-top: 5px;
+        }
+        #secret {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed #00ff00;
+            color: #00ff00;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cmd-window">
+        <div class="title-bar">
+            <div class="title-text">Administrator: C:\Windows\System32\cmd.exe</div>
+            <div class="window-controls">
+                <span>—</span> <span>🗖</span> <span>✕</span>
+            </div>
+        </div>
+        
+        <div class="console-body" id="consoleBody">
+            <div class="system-header">
+                Microsoft Windows [Version 10.0.22631.3737]<br>
+                (c) Microsoft Corporation. All rights reserved.
+            </div>
+            
+            <div class="progress-line">C:\Windows\System32> net session /action:INITIALIZE_EXFILTRATION...</div>
+            <div class="progress-line">STATUS: CONNECTING TO REMOTE BACKUP SERVER NODE... [CONNECTED]</div>
+            <div class="progress-line">CORE_BUFFER: [<span id="p1">0%</span>] | REPLICA_SYS: [<span id="p2">0%</span>]</div>
+            <br>
+            
+            <div id="log"></div>
+            
+            <div id="gate" class="input-zone">
+                <div>[!] CRITICAL LOCKED: ACCESS DENIED BY PURPLE_MESH PRIVACY ENGINE v2.6.0</div>
+                <div>[!] SYSTEM POLICY REQUIRES THE 5-DIGIT DECRYPTION ENFORCEMENT KEY TO RELEASE VOLUMES.</div>
+                <br>
+                <div class="cmd-prompt">C:\Windows\System32\enter_key> </div>
+                <input type="password" id="pass" maxlength="5" inputmode="numeric" placeholder="•••••">
+                <div id="err"></div>
+            </div>
+
+            <div id="secret">
+                <div>=======================================================================</div>
+                <div style="font-weight: bold; color: #ffff00;">[+] RE-ENCRYPTION HANDSHAKE ACCEPTED - OVERRIDE COMPLETE [+]</div>
+                <div>=======================================================================</div>
+                <div>> Releasing MFT (Master File Table) blocks from cache memory...</div>
+                <div>> Clearing tracking beacons and virtual telemetry loops...</div>
+                <div>> Purging system backup shadows from shadow_copy.db... [DONE]</div>
+                <br>
+                <div style="color: #ffffff;">"All local disk assets have been packed and routed successfully."</div>
+                <div style="color: #ff3333; font-weight: bold; font-size: 15px;">P.S. Just kidding! You've been pranked by a super long HTML terminal simulator. 😈🤡</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const log = document.getElementById('log');
+        const gate = document.getElementById('gate');
+        const pass = document.getElementById('pass');
+        const err = document.getElementById('err');
+        const secret = document.getElementById('secret');
+        const consoleBody = document.getElementById('consoleBody');
+
+        let run = true;
+        let logIndex = 0;
+        
+        const detailedLogs = [
+            "Initializing subsystem audit verification checks...",
+            "Loading local API hooks for kernel32.dll & ntdll.dll...",
+            "Checking environment variables: %PATH% integrity validated.",
+            "Opening asynchronous I/O channels on physical drive \\\\.\\PhysicalDrive0...",
+            "Enumerating local accounts: Administrator, Guest, DefaultAccount found.",
+            "Extracting SAM registry hives from C:\\Windows\\System32\\config\\SAM...",
+            "Bypassing Windows Defender real-time protection signatures...",
+            "Suspending EventLog services to suppress administrative warnings...",
+            "UAC (User Account Control) bypass protocol executed successfully.",
+            "Allocating temporary virtual memory heap size 0x7FFA830C...",
+            "Injecting payload string array into explorer.exe thread id: " + Math.floor(Math.random()*8000+1000),
+            "Caching file directories for extraction process...",
+            "Compressing: C:\\Users\\Admin\\Documents -> data_doc.tmp",
+            "Compressing: C:\\Users\\Admin\\Pictures -> data_pic.tmp",
+            "Compressing: C:\\Users\\Admin\\AppData\\Local\\Google\\Chrome\\User Data -> data_browser.tmp",
+            "Establishing SSL handshake with remote proxy node: 185.220.101." + Math.floor(Math.random()*254+1),
+            "Routing encryption tunnel through proxy layers...",
+            "Wiping NTFS USN Journal to clear chronological file modification records...",
+            "Disabling local firewall routing rules temporarily...",
+            "Dumping Master Boot Record (MBR) structure map for analysis...",
+            "Cloning shadow storage files via Volume Shadow Copy Service (VSS)...",
+            "Clearing security event audit log IDs: 4624, 4625, 4720...",
+            "Obfuscating script architecture inside volatile RAM blocks...",
+            "Streaming encrypted payload packets via port 443...",
+            "Executing system memory state purge 0x0000007F...",
+            "Finalizing exfiltration pipeline arrays... Standing by for lockdown."
+        ];
+
+        function startLog() {
+            if(!run) return;
+            const d = document.createElement('div');
+            
+            if(Math.random() > 0.65) {
+                d.textContent = "mem_offset [0x" + Math.floor(Math.random()*0xFFFFFFF).toString(16).toUpperCase() + "] SYSTEM_THREAD_OK";
+            } else if (logIndex < detailedLogs.length) {
+                d.textContent = "C:\\Windows\\System32\\tasks> " + detailedLogs[logIndex];
+                logIndex++;
+            } else {
+                d.textContent = "C:\\Windows\\System32\\drivers> streaming_block_0x" + Math.floor(Math.random()*100000).toString(16).toUpperCase() + "... OK";
+            }
+
+            log.appendChild(d);
+            consoleBody.scrollTop = consoleBody.scrollHeight;
+
+            if (logIndex >= detailedLogs.length && n1 === 100 && n2 === 100) {
+                run = false;
+                gate.style.display = 'block';
+                pass.focus();
+                consoleBody.scrollTop = consoleBody.scrollHeight;
+                return;
+            }
+            
+            setTimeout(startLog, 70);
+        }
+
+        let n1 = 0, n2 = 0;
+        function startProg() {
+            if(n1 < 100) {
+                n1 += Math.floor(Math.random()*3)+1;
+                if(n1 > 100) n1 = 100;
+            } else if(n2 < 100) {
+                n2 += Math.floor(Math.random()*2)+1;
+                if(n2 > 100) n2 = 100;
+            }
+            document.getElementById('p1').textContent = n1 + "%";
+            document.getElementById('p2').textContent = n2 + "%";
+
+            if(n1 === 100 && n2 === 100) {
+                return; 
+            }
+            setTimeout(startProg, 180);
+        }
+
+        pass.addEventListener('input', () => {
+            if(pass.value === "41654") {
+                err.textContent = "";
+                gate.style.display = "none";
+                secret.style.display = "block";
+                consoleBody.scrollTop = consoleBody.scrollHeight;
+            } else if(pass.value.length === 5) {
+                err.textContent = "[-] STATUS_LOG_ERROR: Verification credential mismatch. Access Denied.";
+                pass.value = "";
+                setTimeout(() => { err.textContent = ""; }, 2000);
+            }
+        });
+
+        consoleBody.addEventListener('click', () => {
+            if(!run && secret.style.display !== "block") {
+                pass.focus();
+            }
+        });
+
+        startLog();
+        startProg();
+    </script>
+</body>
+</html>
